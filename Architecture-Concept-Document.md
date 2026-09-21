@@ -293,6 +293,7 @@ the places to react.
 | ADR-009 | Target HA 2025.1+ with capability detection | Broad compatibility for a community integration | Fallback code paths must be maintained |
 | ADR-010 | Web API devices per lock, hanging off the lock device | Mirrors upstream semantics, keeps authorizations grouped | One extra device per lock instead of a single shared device |
 | ADR-011 | Device-scoped services use a `device_id` field with a device selector instead of `target.device.integration` | hassfest rejects device filters on `target` in HA 2026.9 ("use a device selector instead") | Users select a device in the UI; `target` still works because Home Assistant merges it into the service data |
+| ADR-012 | Ship the upstream `nuki_ng` brand assets locally (copied from the Home Assistant brands repository) | HA resolves brand assets by domain and `nuki_lock` is not listed in the brands repo; users see the unchanged icon | Trademark use must be respected (documented in `brand/README.md`); alternatively submit the assets to the brands repo for `nuki_lock` |
 
 ---
 

@@ -40,7 +40,7 @@ custom_components/nuki_lock/
 ├── services.yaml      service definitions
 ├── strings.json       English flow strings (source for translations)
 ├── translations/      en, de, es, fr, pt-BR
-└── brand/             icon.png, icon@2x.png, logo.png, logo@2x.png
+└── brand/             icon/logo (+@2x and dark variants), provenance in brand/README.md
 ```
 
 | Module | Key objects | Responsibility |

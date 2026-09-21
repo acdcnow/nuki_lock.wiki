@@ -63,7 +63,10 @@ most automations only need the domain renamed - see the
 * Translations for the flows in English, German, Spanish, French and Portuguese.
 * GitHub Actions: hassfest, HACS validation and pytest. Unit tests for the pure
   modules run without a Home Assistant installation.
-* Local brand assets (`brand/icon.png`, `logo.png`) so HACS validation passes.
+* Local brand assets (`brand/icon.png`, `logo.png` and their `@2x`/dark variants)
+  so HACS validation passes. They are a copy of the assets the upstream `nuki_ng`
+  integration uses from the Home Assistant brands repository, so the icon does
+  not change for existing users.
 
 ### Documentation
 
