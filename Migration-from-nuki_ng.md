@@ -12,6 +12,7 @@ once.
 | Domain / folder | `nuki_ng` | `nuki_lock` |
 | Integration name | Nuki Lock | Nuki Lock |
 | Services | `nuki_ng.bridge_reboot`, `nuki_ng.bridge_fwupdate`, `nuki_ng.bridge_delete_callback`, `nuki_ng.execute_action` | `nuki_lock.*` (plus new `nuki_lock.bridge_update_callback`) |
+| Service target | `target.device.integration` filter | `device_id` field with a device selector (a `target` block still works) |
 | Documentation / issues link | `kvj/hass_nuki_ng` | `acdcnow/nuki_lock` |
 | Unique IDs | `nuki-<deviceId>-<suffix>` | **unchanged** |
 | Entity names | `Nuki <name> <suffix>` | **unchanged** |
@@ -65,19 +66,27 @@ Enter the same tokens. The dialog validates them before the entry is created.
 
 ### 6. Update service calls
 
-If you used `nuki_ng.*` services in scripts, automations or Node-RED, rename them:
+If you used `nuki_ng.*` services in scripts, automations or Node-RED, rename them
+and select the device with `device_id`:
 
 ```yaml
 # before
 - action: nuki_ng.bridge_reboot
+  target:
+    device_id: 8d159025411a270ecb9024794bc54361
 - action: nuki_ng.execute_action
   data:
     action: lock_n_go
+  target:
+    device_id: 4ce1a2c3d4e5f60718293a4b5c6d7e8f
 
 # after
 - action: nuki_lock.bridge_reboot
+  target:
+    device_id: 8d159025411a270ecb9024794bc54361
 - action: nuki_lock.execute_action
   data:
+    device_id: 4ce1a2c3d4e5f60718293a4b5c6d7e8f
     action: lock_n_go
 ```
 

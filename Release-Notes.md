@@ -13,6 +13,11 @@ a working options flow and a large set of long-standing bug fixes.
   [Migration from nuki_ng](Migration-from-nuki_ng). Unique IDs and entity names
   were deliberately kept, so entity IDs, dashboards and automations survive.
 * Minimum Home Assistant version is now **2025.1** (`hacs.json`).
+* **Service schema**: `nuki_ng.*` services are now `nuki_lock.*` and select the
+target device with a `device_id` field (device selector) instead of the
+deprecated `target.device.integration` filter. A `target` block still works, so
+most automations only need the domain renamed - see the
+[migration guide](Migration-from-nuki_ng#6-update-service-calls).
 
 ### Fixed
 

@@ -103,16 +103,21 @@ immediately. Attributes: remote allowed, lock count, last active date, type.
 
 ## Services
 
-| Service | Target | Description |
-|---|---|---|
-| `lock.lock` | lock entity | Lock the door / stop ring to open |
-| `lock.unlock` | lock entity | Unlock the door / start ring to open |
-| `lock.open` | lock entity | Unlatch the door / buzz the opener |
-| `nuki_lock.bridge_reboot` | bridge device | Reboot the bridge |
-| `nuki_lock.bridge_fwupdate` | bridge device | Start a bridge software update |
-| `nuki_lock.bridge_update_callback` | bridge device | Re-register the Home Assistant webhook (added in 0.9.1) |
-| `nuki_lock.bridge_delete_callback` | bridge device | Delete a callback URL from the bridge (`callback` field, required) |
-| `nuki_lock.execute_action` | bridge or lock device | Execute an arbitrary action on all devices of the target |
+All services act on a **device** (Nuki Bridge or a single lock/opener) and are
+selected with a device selector. In YAML both styles work - Home Assistant merges
+the `target` block into the service data, so the `device_id` field is satisfied
+either way.
+
+| Service | Description |
+|---|---|
+| `lock.lock` | Lock the door / stop ring to open |
+| `lock.unlock` | Unlock the door / start ring to open |
+| `lock.open` | Unlatch the door / buzz the opener |
+| `nuki_lock.bridge_reboot` | Reboot the bridge |
+| `nuki_lock.bridge_fwupdate` | Start a bridge software update |
+| `nuki_lock.bridge_update_callback` | Re-register the Home Assistant webhook (added in 0.9.1) |
+| `nuki_lock.bridge_delete_callback` | Delete a callback URL from the bridge (`callback` field, required) |
+| `nuki_lock.execute_action` | Execute an arbitrary action on the selected device |
 
 ### Valid `execute_action` values
 
@@ -127,13 +132,13 @@ immediately. Attributes: remote allowed, lock count, last active date, type.
 | `electric_strike_actuation` | - | Electric strike |
 | `activate_continuous_mode` / `deactivate_continuous_mode` | - | Continuous mode |
 
-`execute_action` targets a **device**, and acts on every device behind it: use
-the lock device for a single lock, or the bridge device for all locks.
+`execute_action` acts on every device behind the selection: pick the bridge
+device to run the action on **all** locks, or a single lock/opener device.
 
 ### Service examples
 
 ```yaml
-# Reboot the bridge
+# Reboot the bridge (target style)
 action: nuki_lock.bridge_reboot
 target:
   device_id: 8d159025411a270ecb9024794bc54361
@@ -150,27 +155,24 @@ target:
 # Delete a stale callback
 action: nuki_lock.bridge_delete_callback
 data:
-  callback: "http://192.168.0.99:8123/api/webhook/old_hook"
-target:
   device_id: 8d159025411a270ecb9024794bc54361
+  callback: "http://192.168.0.99:8123/api/webhook/old_hook"
 ```
 
 ```yaml
-# Lock'n'Go on a specific lock
+# Lock'n'Go on a specific lock (device_id as a data field)
 action: nuki_lock.execute_action
 data:
-  action: lock_n_go
-target:
   device_id: 4ce1a2c3d4e5f60718293a4b5c6d7e8f
+  action: lock_n_go
 ```
 
 ```yaml
 # Enable ring to open for the next visitor
 action: nuki_lock.execute_action
 data:
-  action: activate_rto
-target:
   device_id: 4ce1a2c3d4e5f60718293a4b5c6d7e8f
+  action: activate_rto
 ```
 
 ---

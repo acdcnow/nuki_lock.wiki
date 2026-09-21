@@ -131,9 +131,8 @@ script:
     sequence:
       - action: nuki_lock.execute_action
         data:
-          action: lock_n_go
-        target:
           device_id: 8d159025411a270ecb9024794bc54361
+          action: lock_n_go
 ```
 
 ```yaml

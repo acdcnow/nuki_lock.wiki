@@ -120,6 +120,8 @@ bridge or Nuki Web is always the mediator.
 | P5 | Entity registry entries are removed when a config entry is deleted | Migration relies on stable unique IDs, not on entity IDs |
 | P6 | `SensorEntity.state` is `@final` | Sensors implement `native_value` |
 | P7 | A config entry's domain is immutable | The rename requires a one-time re-add of the integration |
+| P8 | `services.yaml` must not filter devices on `target` (HA 2026.9) | Device scoped services declare a `device_id` field with a device selector |
+| P9 | Integrations with `async_setup` must define `CONFIG_SCHEMA` | `cv.config_entry_only_config_schema(DOMAIN)` |
 
 ---
 
@@ -290,6 +292,7 @@ the places to react.
 | ADR-008 | Keep legacy entity names (no `translation_key`) | Entity IDs stay stable (ADR-002) | Entity names are English only; localisation covers flows |
 | ADR-009 | Target HA 2025.1+ with capability detection | Broad compatibility for a community integration | Fallback code paths must be maintained |
 | ADR-010 | Web API devices per lock, hanging off the lock device | Mirrors upstream semantics, keeps authorizations grouped | One extra device per lock instead of a single shared device |
+| ADR-011 | Device-scoped services use a `device_id` field with a device selector instead of `target.device.integration` | hassfest rejects device filters on `target` in HA 2026.9 ("use a device selector instead") | Users select a device in the UI; `target` still works because Home Assistant merges it into the service data |
 
 ---
 

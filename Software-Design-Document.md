@@ -287,6 +287,43 @@ Web API 6/7 - hence two maps (`BRIDGE_ACTIONS`, `WEB_ACTIONS`).
 
 `Lock.async_lock` leaves continuous mode first (opener only) before locking.
 
+### 8.1 Service registration
+
+```mermaid
+sequenceDiagram
+    participant U as Automation or UI
+    participant S as HA service layer
+    participant I as nuki_lock service handler
+    U->>S: nuki_lock.bridge_reboot with device_id
+    S->>S: merge target into data, validate against services.yaml
+    S->>I: ServiceCall with device_id in data
+    I->>I: async_extract_config_entry_ids, fallback device registry lookup
+    I->>I: coordinator.do_reboot per matching entry
+```
+
+Every device-scoped service declares a `device_id` field with a device selector
+filtered to `integration: nuki_lock` (`services.yaml`). Home Assistant copies a
+`target` block into the service data before validation, so both call styles are
+accepted:
+
+```yaml
+action: nuki_lock.bridge_reboot
+target:
+  device_id: 8d159025411a270ecb9024794bc54361
+```
+
+```yaml
+action: nuki_lock.bridge_reboot
+data:
+  device_id: 8d159025411a270ecb9024794bc54361
+```
+
+`_entries_for_service_call()` prefers `async_extract_config_entry_ids()` and
+falls back to `_config_entry_for_device()`, which resolves
+`DeviceEntry.config_entry_id` (or `config_entries` on older Home Assistant
+versions). A service call without any matching device raises
+`HomeAssistantError` instead of silently doing nothing.
+
 ---
 
 ## 9. Compatibility layer
