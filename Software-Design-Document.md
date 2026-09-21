@@ -39,7 +39,8 @@ custom_components/nuki_lock/
 ├── manifest.json      integration manifest
 ├── services.yaml      service definitions
 ├── strings.json       English flow strings (source for translations)
-└── translations/      en, de, es, fr, pt-BR
+├── translations/      en, de, es, fr, pt-BR
+└── brand/             icon.png, icon@2x.png, logo.png, logo@2x.png
 ```
 
 | Module | Key objects | Responsibility |

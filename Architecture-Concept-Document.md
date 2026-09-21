@@ -317,5 +317,4 @@ the places to react.
 | Static analysis | `ruff check --select F,E9,B` | passed, no findings |
 | Unit tests | `python -m pytest tests -q` | 21 passed |
 | API compliance | Manual review against core 2026.9.3 sources (`device_registry.py`, `config_entries.py`, `helpers/entity.py`, `components/*`) | passed |
-| Manifest / HACS | hassfest and HACS validation workflows | active in CI |
-| Functional | Manual checklist on a real installation (bridge and Web API mode) | see Release Notes |
+| Manifest / HACS | hassfest and HACS validation workflows | active in CI || Functional | Manual checklist on a real installation (bridge and Web API mode) | see Release Notes |

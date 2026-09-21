@@ -63,6 +63,7 @@ most automations only need the domain renamed - see the
 * Translations for the flows in English, German, Spanish, French and Portuguese.
 * GitHub Actions: hassfest, HACS validation and pytest. Unit tests for the pure
   modules run without a Home Assistant installation.
+* Local brand assets (`brand/icon.png`, `logo.png`) so HACS validation passes.
 
 ### Documentation
 
