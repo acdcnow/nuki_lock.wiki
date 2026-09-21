@@ -124,4 +124,4 @@ Assistant 2027.8, where the parameter stops working.
 * Unique IDs were deliberately kept so that migration stays painless
 
 Details and the full decision log:
-[Architecture Concept Document](Architecture-Concept-Document#decision-log).
+[Architecture Concept Document](Architecture-Concept-Document#11-decision-log).
