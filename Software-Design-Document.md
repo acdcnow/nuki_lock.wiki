@@ -507,7 +507,9 @@ CI (`.github/workflows/`): `hassfest.yml`, `validate-hacs.yml`, `tests.yml`
 
 1. Register it in `async_setup` (README and wiki) using
    `_register_coordinator_service`.
-2. Describe it in `services.yaml` (with `target.device.integration: nuki_lock`).
+2. Describe it in `services.yaml` with a `device_id` field (`selector.device`
+   with `integration: nuki_lock`); do **not** use a `device` filter on `target`
+   - hassfest rejects it since HA 2026.9 (ADR-011).
 3. Implement the coroutine on `NukiCoordinator`.
 
 ---
